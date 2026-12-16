@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ifeoluwa Oladeji · Master CV</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#141414;--muted:#5c5c5c;--line:#d9d9d9;--accent:#0a7a52}
+*{box-sizing:border-box}body{margin:0;background:#eceae6;color:var(--fg);font:14.5px/1.5 'Source Serif 4',Georgia,serif}
+.bar{position:sticky;top:0;background:#111;color:#eee;font:12px 'JetBrains Mono',monospace;display:flex;gap:12px;align-items:center;padding:10px 20px;z-index:2}
+.bar a,.bar button{color:#eee;background:none;border:1px solid #444;padding:5px 10px;font:inherit;cursor:pointer;text-decoration:none;border-radius:2px}
+.bar a:hover,.bar button:hover{border-color:#7ee0b5;color:#7ee0b5}.bar label{margin-left:auto;display:flex;gap:6px;align-items:center}
+.page{max-width:820px;margin:28px auto;background:#fff;padding:56px 64px;box-shadow:0 2px 20px rgba(0,0,0,.08)}
+@media(max-width:700px){.page{padding:28px 22px;margin:0}}
+h1{font-size:32px;margin:0;letter-spacing:-.01em}.sub{font-size:16px;color:var(--muted);margin:2px 0 10px}
+.contact{font:11.5px 'JetBrains Mono',monospace;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}.contact a{color:var(--fg)}
+h2{font:700 12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px;margin:26px 0 10px}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;margin:10px 0 2px}.row .d{font:11.5px 'JetBrains Mono',monospace;color:var(--muted);white-space:nowrap;padding-top:2px}
+.row b{font-weight:600}.org{color:var(--muted);font-style:italic}ul{margin:4px 0 0;padding-left:18px}li{margin:2px 0}
+a{color:inherit}.todo{background:#fff3d6;color:#8a5a00;padding:0 3px}
+ol.pubs{padding-left:26px;margin:6px 0}ol.pubs li{margin:6px 0}ol.pubs .v{font-style:italic}.me{font-weight:700;text-decoration:underline}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 14px}.kv dt{font-weight:600}.kv dd{margin:0}
+.note{font-size:12px;color:var(--muted)}
+@media print{body{background:#fff;font-size:10.5pt}.bar,.noprint{display:none!important}.page{box-shadow:none;margin:0;padding:0;max-width:none}h2{break-after:avoid}.row,li{break-inside:avoid}.todo{background:none}a{text-decoration:none}@page{size:A4;margin:16mm 15mm}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← back to site</a><button onclick="window.print()">download PDF</button>
+  <label><input type="checkbox" id="allPubs"> include unverified Scholar entries</label></div>
+<div class="page" id="cv"></div>
+<script src="assets/data.js"></script>
+<script>
+(function(){
+const P=PROFILE,L=P.links,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const t=s=>/TODO/.test(s)?`<span class="todo">${esc(s)}</span>`:esc(s);
+function render(){
+  const all=document.getElementById('allPubs').checked;
+  const pubs=PUBS.filter(p=>all||p.mine);
+  const host=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+  const contacts=[L.email&&`<a href="mailto:${L.email}">${L.email}</a>`,P.location,`<a href="${L.linkedin}">${host(L.linkedin)}</a>`,`<a href="${L.github}">${host(L.github)}</a>`,`<a href="${L.scholar}">Google Scholar</a>`,`<a href="${L.portfolio}">portfolio</a>`].filter(Boolean);
+  const grp=(arr,k)=>arr.reduce((m,x)=>((m[x[k]]=m[x[k]]||[]).push(x),m),{});
+  const byType=grp(pubs,'type'),labels={journal:'Journal articles',conference:'Conference & workshop papers',preprint:'Preprints',abstract:'Conference abstracts'};
+  let n=0;
+  const pubHtml=Object.keys(labels).filter(k=>byType[k]).map(k=>`<h3 style="font-size:14px;margin:12px 0 0">${labels[k]}</h3><ol class="pubs" start="${n+1}">${byType[k].map(p=>{n++;return `<li>${esc(p.a).replace(/I Oladeji/g,'<span class="me">I Oladeji</span>')} (${p.y}). ${esc(p.t)}. ${p.v?`<span class="v">${esc(p.v)}</span>.`:''}${p.c?` <span class="note">[cited ${p.c}]</span>`:''}</li>`}).join('')}</ol>`).join('');
+  document.getElementById('cv').innerHTML=`
+  <h1>${esc(P.name)}</h1><div class="sub">${esc(P.title)} · ${esc(P.affiliation)}</div>
+  <div class="contact">${contacts.join('<span>·</span>')}</div>
+
+  <h2>Profile</h2><p style="margin:0">${esc(P.bio[0])}</p>
+
+  <h2>Research interests</h2><p style="margin:0">${P.interests.map(esc).join(' · ')}</p>
+
+  <h2>Experience</h2>${P.experience.map(e=>`<div class="row"><div><b>${esc(e.role)}</b>, <span class="org">${esc(e.org)}, ${esc(e.place)}</span></div><div class="d">${t(e.start)} – ${esc(e.end)}</div></div>${e.bullets.length?`<ul>${e.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}`).join('')}
+
+  <h2>Education</h2>${P.education.map(e=>`<div class="row"><div><b>${t(e.degree)}</b>, <span class="org">${t(e.org)}</span>${e.note?`<div class="note">${esc(e.note)}</div>`:''}</div><div class="d">${t(e.start)} – ${t(e.end)}</div></div>`).join('')}
+  ${(P.training||[]).length?`<h3 style="font-size:14px;margin:12px 0 0">Professional training</h3>${P.training.map(e=>`<div class="row" style="margin:4px 0"><div><b>${esc(e.degree)}</b>, <span class="org">${esc(e.org)}</span></div><div class="d">${esc(e.start)} – ${esc(e.end)}</div></div>`).join('')}`:''}
+
+  <h2>Certifications</h2>${(P.certifications||[]).map(c=>`<div class="row" style="margin:4px 0"><div><b>${esc(c.title)}</b>, <span class="org">${esc(c.org)}</span></div><div class="d">${esc(c.date)}</div></div>`).join('')}
+
+  <h2>Research metrics</h2><p style="margin:0">Google Scholar (${esc(P.scholar.asOf)}): <b>${P.scholar.citations}</b> citations · h-index <b>${P.scholar.hIndex}</b> · i10-index <b>${P.scholar.i10}</b></p>
+
+  <h2>Publications</h2><p class="note" style="margin:0">${all?'All works on the Google Scholar profile.':'Works where authorship is visible on Google Scholar. Full list on Google Scholar.'}</p>${pubHtml}
+
+  <h2>Talks &amp; workshops</h2>${P.talks.map(x=>`<div class="row"><div><b>${esc(x.title)}</b>. <span class="org">${esc(x.venue)}</span> · ${esc(x.role)}</div><div class="d">${esc(x.date)}</div></div>`).join('')}
+
+  <h2>Software &amp; platforms</h2><ul>${P.projects.map(p=>`<li><b>${esc(p.name)}</b> (${esc(p.kind)}): ${esc(p.desc)} <a class="note" href="${p.url}">${host(p.url)}</a></li>`).join('')}</ul>
+
+  <h2>Skills</h2><dl class="kv">${Object.entries(P.skills).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v.map(esc).join(', ')}</dd>`).join('')}</dl>
+
+  ${P.awards.length?`<h2>Honours &amp; awards</h2>${P.awards.map(a=>`<div class="row"><div><b>${esc(a.title)}</b>, <span class="org">${esc(a.org)}</span></div><div class="d">${esc(a.year)}</div></div>`).join('')}`:''}
+
+  <p class="note" style="margin-top:28px">Last updated ${new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</p>`;
+}
+document.getElementById('allPubs').addEventListener('change',render);render();
+})();
+</script>
+</body>
+</html>

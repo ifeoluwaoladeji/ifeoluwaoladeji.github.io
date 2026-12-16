@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ifeoluwa Oladeji · Research Software Engineer, Medical Imaging AI</title>
+<meta name="description" content="Ifeoluwa Oladeji — research software engineer building medical imaging AI, DICOM/PACS systems and research infrastructure for low-resource settings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Work+Sans:wght@400;500;600&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'dark';document.documentElement.dataset.view=localStorage.view||'portfolio'}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">~/ifeoluwa</a>
+  <button class="btn" id="viewBtn" type="button">academic view</button>
+  <nav class="main" id="nav">
+    <a href="#about">about</a><a href="#research">research</a><a href="#experience">experience</a><a href="#projects">projects</a><a href="#publications">publications</a><a href="#talks">talks</a><a href="#contact">contact</a><a href="cv.html">cv</a>
+  </nav>
+  <button class="btn" id="themeBtn" type="button" aria-label="Toggle theme">☀</button>
+  <button class="btn" id="menuBtn" type="button">[ menu ]</button>
+</div></header>
+
+<main class="wrap">
+  <section class="term" id="about">
+    <div class="bar"><i></i><i></i><i></i>&nbsp; ~/portfolio</div>
+    <div class="body">
+      <div>
+        <div class="prompt"><b>$</b> whoami<span class="cursor">_</span></div>
+        <h1 class="name" data-f="name"></h1>
+        <div class="subtitle" data-f="title"></div>
+        <div class="bio" id="bio"></div>
+        <ul class="roles" id="roles"></ul>
+        <div class="tag" data-f="tagline"></div>
+        <div class="social" id="social"></div>
+      </div>
+      <div id="portrait"></div>
+    </div>
+  </section>
+
+  <section class="sx" id="research">
+    <h2><span class="n">01</span>research</h2>
+    <p class="lead">Better health technology should work where it is needed most. Build locally. Integrate thoughtfully. Measure what matters.</p>
+    <ul class="chips" id="interests"></ul>
+    <div class="stats" id="stats"></div>
+    <div class="mono muted" style="font-size:12px">citations per year · Google Scholar</div>
+    <div class="bars" id="bars"></div><div class="bars-x" id="barsx"></div>
+  </section>
+
+  <section class="sx" id="news">
+    <h2><span class="n">02</span>latest news</h2>
+    <ul class="news" id="newsList" style="margin-top:20px"></ul>
+  </section>
+
+  <section class="sx" id="experience">
+    <h2><span class="n">03</span>experience</h2>
+    <ul class="tl" id="exp" style="margin-top:20px"></ul>
+    <h3 class="mono" style="margin:34px 0 0;font-size:15px">education &amp; training</h3>
+    <ul class="tl" id="edu"></ul>
+    <h3 class="mono" style="margin:34px 0 0;font-size:15px">certifications</h3>
+    <ul class="tl" id="certs"></ul>
+    <p class="muted mono" style="font-size:12px;margin-top:14px">Full history in the <a href="cv.html">master CV</a>.</p>
+  </section>
+
+  <section class="sx" id="projects">
+    <h2><span class="n">04</span>projects</h2>
+    <p class="lead">Not just pages. Complete systems: clinical software, research infrastructure and products built beyond the prototype.</p>
+    <div class="grid" id="proj"></div>
+  </section>
+
+  <section class="sx" id="publications">
+    <h2><span class="n">05</span>publications</h2>
+    <p class="lead" id="pubLead"></p>
+    <div class="filters" id="filters">
+      <button class="btn on" data-t="all">all</button><button class="btn" data-t="journal">journal</button><button class="btn" data-t="conference">conference</button><button class="btn" data-t="preprint">preprint</button><button class="btn" data-t="abstract">abstract</button>
+      <input id="q" type="search" placeholder="search title, author, venue…">
+    </div>
+    <div id="pubs"></div>
+  </section>
+
+  <section class="sx" id="talks">
+    <h2><span class="n">06</span>talks &amp; workshops</h2>
+    <ul class="tl" id="talkList" style="margin-top:20px"></ul>
+  </section>
+
+  <section class="sx" id="contact">
+    <h2><span class="n">07</span>contact</h2>
+    <p class="lead">Open to engineering roles, research collaborations and conversations about medical imaging systems.</p>
+    <div class="social" id="social2"></div>
+  </section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
