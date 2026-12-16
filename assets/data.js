@@ -1,7 +1,7 @@
 /* =====================================================================
    SINGLE SOURCE OF TRUTH — edit this file to update the site AND the CV.
    Sources: portfolio site, LinkedIn and Google Scholar (Dec 2026).
-   Still to add: a public email (links.email) and a photo (photo).
+   Photo lives in img/portrait.jpg.
    ===================================================================== */
 window.PROFILE = {
   name: "Ifeoluwa Oladeji",
@@ -11,7 +11,7 @@ window.PROFILE = {
   affiliation: "Medical Artificial Intelligence Laboratory (MAI Lab)",
   affiliationUrl: "https://mailab.io",
   location: "Lagos, Nigeria",
-  photo: "", // e.g. "img/portrait.jpg" — leave empty to show initials
+  photo: "img/portrait.jpg", // leave empty to show initials
   bio: [
     "I build the software that lets medical imaging AI leave the lab and work in real hospitals. At the Medical Artificial Intelligence Laboratory I work across the whole stack: PACS and DICOM integration, reporting and viewing tools, GPU research infrastructure, and the lightweight deep-learning models that have to run on the hardware African hospitals actually have.",
     "I came to engineering from the life sciences: a B.Tech in Medical Physiology at LAUTECH gave me a grounding in neurophysiology, neuroanatomy and biostatistics that now informs my work in neuroimaging and medical imaging AI. In 2026 I graduated from SIIM's National Imaging Informatics Course.",
@@ -22,7 +22,7 @@ window.PROFILE = {
     { label: "Builder — Haske clinical imaging platform", url: "https://www.haske.online/" }
   ],
   links: {
-    email: "",                      // TODO add a public email, e.g. "you@mailab.io"
+    email: "ifeoladeji619@gmail.com",
     scholar: "https://scholar.google.com/citations?user=GmkM7esAAAAJ&hl=en",
     linkedin: "https://www.linkedin.com/in/ifeoluwa-oladeji/",
     github: "https://github.com/ifeoluwaoladeji",
