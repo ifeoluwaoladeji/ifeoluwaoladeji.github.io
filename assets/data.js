@@ -50,7 +50,7 @@ window.PROFILE = {
       bullets: [
         "Develop research software and AI-enabled systems for medical imaging, neuroimaging, digital health and computational healthcare.",
         "Build Python/FastAPI APIs for AI inference, medical-image processing, data services and healthcare workflow integration.",
-        "Develop and maintain DICOM/PACS workflows with Orthanc, OHIF and pydicom for image storage, retrieval, visualisation and downstream AI processing; lead engineering on the Haske clinical imaging platform.",
+        "Develop and maintain DICOM/PACS workflows with Orthanc, OHIF and pydicom for image storage, retrieval, visualisation and downstream AI processing.",
         "Work with MRI, CT, PET and X-ray data for preprocessing, quality control, segmentation, prediction and AI-assisted reporting.",
         "Integrate deep-learning models into deployable healthcare applications, including GPU-hosted inference and clinical imaging workflows.",
         "Build and administer Linux research environments (NeurON): JupyterHub workspaces, Docker services, Nginx reverse proxies and secure remote access.",
