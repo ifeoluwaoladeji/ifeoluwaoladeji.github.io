@@ -37,6 +37,7 @@ window.PROFILE = {
   },
 
   news: [
+    { date: "Dec 2026", text: "Released <a href='https://github.com/ifeoluwaoladeji/orthanc-mcp'>orthanc-mcp</a>, an open-source MCP server that connects AI assistants to Orthanc PACS, with PHI redaction on by default." },
     { date: "Oct 2026", text: "Speaking at the <a href='https://www.meetup.com/python-users-nigeria-meetup/events/316825700/'>Python Nigeria Lagos Meetup</a> on building medical AI with limited compute." },
     { date: "2026", text: "Co-led a workshop at the <a href='https://www.linkedin.com/posts/ifeoluwa-oladeji_deeplearningindaba-dli2026-healthtech-activity-7495174576113532928-7K3F'>Deep Learning Indaba 2026</a> on lightweight brain tumour segmentation for low-resource systems." },
     { date: "2026", text: "<em>WebMRIQC</em>, a web-based MRI quality assessment tool for resource-constrained settings, released as an arXiv preprint." },
@@ -102,6 +103,7 @@ window.PROFILE = {
     { name: "Haske", kind: "Healthcare platform", url: "https://www.haske.online/", desc: "Clinical imaging experience connecting PACS, reporting, viewing and AI-assisted workflows." },
     { name: "NeurON", kind: "Research infrastructure", url: "https://neuron.mailab.io/", desc: "Product interface for GPU-enabled neuroimaging research and collaborative HPC access." },
     { name: "WebMRIQC", kind: "Research software", url: "https://webmriqc.mailab.io/", desc: "MRIQC in the browser: MRI image-quality assessment without a local workstation." },
+    { name: "orthanc-mcp", kind: "Open source · agentic AI", url: "https://github.com/ifeoluwaoladeji/orthanc-mcp", desc: "MCP server that lets AI assistants search, inspect and preview studies in an Orthanc PACS. Read-only and PHI-redacted by default." },
     { name: "Lightweight brain tumour segmentation (CPU)", kind: "Research · BraTS-Africa", url: "https://www.linkedin.com/posts/ifeoluwa-oladeji_deeplearningindaba-dli2026-healthtech-activity-7495174576113532928-7K3F", desc: "Lightweight 3D U-Net segmentation of volumetric MRI for low-resource computing; became a Deep Learning Indaba 2026 workshop." },
     { name: "Brain tumour detector (YOLO)", kind: "Research · computer vision", url: "https://github.com/ifeoluwaoladeji", desc: "Deep-learning workflow using YOLO to detect brain tumours in medical images." },
     { name: "Africa in AI 2026", kind: "Event & research", url: "https://africainai.mailab.io/", desc: "Editorial workshop platform for research submissions, speakers, schedules and participation." },
@@ -117,7 +119,7 @@ window.PROFILE = {
 
   skills: {
     "Medical imaging": ["DICOM", "PACS", "Orthanc", "OHIF", "pydicom", "FHIR", "Imaging informatics", "MRIQC", "MRI / CT / PET / X-ray", "Neuroimaging"],
-    "AI / ML": ["Python", "Deep learning", "CNNs", "3D U-Net segmentation", "YOLO detection", "GPU-hosted inference", "Data science"],
+    "AI / ML": ["Python", "Deep learning", "Agentic AI & MCP", "CNNs", "3D U-Net segmentation", "YOLO detection", "GPU-hosted inference", "Data science"],
     "Web & backend": ["FastAPI", "API development", "React", "JavaScript", "HTML5", "Tailwind CSS", "Bootstrap", "PostgreSQL"],
     "Infrastructure": ["Linux", "Docker", "Nginx", "JupyterHub", "GPU / HPC platforms", "Workflow automation"],
     "Science": ["Medical physiology", "Computational neuroscience", "Biostatistics", "Research ethics"]
